@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Http\Controller;
+
+use App\RMVC\Route\Route;
+use App\RMVC\view\View;
+
+class PostController extends Controller
+{
+
+    public function index()
+    {
+        return View::view('post.index');
+    }
+    public function show($post)
+    {
+        return View::view('post.show', compact('post'));
+    }
+    public function store()
+    {
+
+        // echo '<pre>';
+        // var_dump($_POST['title']);
+        // echo '</pre>';
+
+        $_SESSION['message'] = $_POST['title'];
+
+
+        Route::redirect('/posts');
+    }
+}
